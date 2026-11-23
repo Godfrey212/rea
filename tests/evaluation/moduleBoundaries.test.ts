@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 
 import { inspectModuleBoundaries } from "../../scripts/lib/module-boundaries.mjs";
 import { createTestTempDirectory } from "../fixtures/temporaryDirectory.js";
-import { writeRepositoryOxlintConfiguration } from "../fixtures/oxlintConfiguration.js";
+import { writeRepositoryTestLaneOxlintConfiguration } from "../fixtures/oxlintConfiguration.js";
 
 describe("process capture implementation ownership", () => {
   it.each([
@@ -330,7 +330,9 @@ describe("test lane import boundaries", () => {
 
   it("checks the test-lane import matrix in one lint invocation", async () => {
     const temporary = await createTestTempDirectory("rea-test-lane-");
-    const config = await writeRepositoryOxlintConfiguration(temporary);
+    // This check exercises only the repository's built-in import restrictions.
+    // The scoped config avoids loading unrelated plugins in this subprocess.
+    const config = await writeRepositoryTestLaneOxlintConfiguration(temporary);
     for (const [file, dependency] of cases) {
       await mkdir(dirname(join(temporary, file)), { recursive: true });
       await writeFile(

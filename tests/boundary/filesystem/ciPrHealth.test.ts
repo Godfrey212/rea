@@ -409,7 +409,12 @@ it("public CLI uses only GET and produces a report from fixture GitHub responses
   await writeFile(
     ghResponse,
     JSON.stringify([
-      [rawPull(51, { mergeable: true })],
+      [
+        rawPull(51, {
+          created_at: new Date(Date.now() - 1_000).toISOString(),
+          mergeable: true,
+        }),
+      ],
       { total_count: 0, workflow_runs: [] },
     ]),
   );
