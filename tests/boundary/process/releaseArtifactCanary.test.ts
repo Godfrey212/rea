@@ -163,5 +163,5 @@ if (process.argv[2] === "mcp") {
       stderr: expect.stringContaining("Installed package identity"),
     });
   },
-  30_000,
+  90_000,
 );

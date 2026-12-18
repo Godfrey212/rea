@@ -95,10 +95,14 @@ describe("setup skill backup cleanup ownership", () => {
         await writeFile(firstBackup, "historical skill\n");
       if (stage !== "verification") await writeFile(backup, original);
       const close = failFirstCloses(backup);
-      const host = systemSetupHost(
-        { platform: "linux", homeDirectory: home } as DoctorHost,
-        { HOME: home },
-      );
+      const host = {
+        ...systemSetupHost(
+          createDoctorHostFixture({ platform: "linux", homeDirectory: home }),
+          { HOME: home },
+        ),
+        // Keep the scenario on the setup path despite older local Node versions.
+        nodeVersion: "24.22.1",
+      };
 
       try {
         const result = await host.installSkill([]);
